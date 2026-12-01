@@ -1,0 +1,190 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth for color, type, spacing, layout and motion.
+   Breakpoints (for reference — CSS vars can't be used in media queries):
+   sm 640px · md 768px · lg 1024px · xl 1280px · 2xl 1536px
+   ========================================================================== */
+
+:root {
+  /* ---- Neutral palette --------------------------------------------------- */
+  --black: #0a0a0a;
+  --white: #ffffff;
+
+  --gray-50: #f5f5f3;
+  --gray-100: #ececea;
+  --gray-200: #e0e0dd;
+  --gray-300: #c9c9c5;
+  --gray-400: #a3a39f;
+  --gray-500: #7d7d79;
+  --gray-600: #5c5c59;
+  --gray-700: #3d3d3b;
+  --gray-800: #232322;
+  --gray-900: #151514;
+
+  /* ---- Semantic colors --------------------------------------------------- */
+  --color-bg: var(--gray-50);
+  --color-surface: var(--white);
+  --color-surface-muted: var(--gray-100);
+
+  --color-text: var(--black);
+  --color-text-muted: var(--gray-600);
+  --color-text-subtle: var(--gray-500);
+
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--black);
+
+  --color-inverse-bg: var(--black);
+  --color-inverse-surface: var(--gray-900);
+  --color-inverse-text: var(--gray-50);
+  --color-inverse-muted: var(--gray-400);
+  --color-inverse-border: var(--gray-800);
+
+  --color-focus: var(--black);
+
+  --color-primary-hover: var(--gray-700);
+  --color-error: #b42318; /* form validation only */
+
+  /* The only non-neutral color — reserved for the availability indicator */
+  --color-success: #2f9e5b;
+
+  /* Surfaces for generated visuals (portrait frame, project placeholders, skeletons) */
+  --portrait-bg: var(--gray-100);
+  --portrait-glow: var(--gray-200);
+  --cover-light-bg: var(--gray-100);
+  --cover-light-fg: var(--black);
+  --cover-light-grid: rgb(0 0 0 / 0.045);
+  --cover-dark-bg: var(--gray-900);
+  --cover-dark-fg: var(--gray-50);
+  --cover-dark-grid: rgb(255 255 255 / 0.05);
+  --skeleton-a: var(--gray-100);
+  --skeleton-b: var(--gray-200);
+  --shadow-card: 0 14px 30px -22px rgb(0 0 0 / 0.35);
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif; /* no Cyrillic → RU falls back to Georgia */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid type scale (min → max between ~360px and ~1440px viewports) */
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-md: 1.125rem;   /* 18px */
+  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --text-3xl: clamp(2.75rem, 1.8rem + 4.2vw, 5.75rem);
+  --text-display: clamp(4rem, 1.6rem + 10.5vw, 12rem);
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-none: 0.9;
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tightest: -0.035em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-widest: 0.12em;
+
+  --measure: 62ch;
+  --measure-narrow: 44ch;
+
+  /* ---- Spacing (4px base) ------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --section-space: clamp(5rem, 3rem + 8vw, 11rem);
+  --section-space-sm: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --container-max: 1440px;
+  --container-narrow: 960px;
+  --container-pad: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --grid-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --header-h: 4.5rem;
+
+  /* ---- Shape ------------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+
+  --border-width: 1px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-slower: 960ms;
+
+  /* ---- Layers ------------------------------------------------------------ */
+  --z-base: 1;
+  --z-menu: 150;
+  --z-header: 200;
+  --z-modal: 250;
+  --z-skip: 300;
+}
+
+/* ---- Dark theme ---------------------------------------------------------
+   Set by <html data-theme="dark"> (see index.html + useTheme). Only semantic
+   tokens change, so every component adapts without its own dark styles. */
+[data-theme='dark'] {
+  --color-bg: #0d0d0c;
+  --color-surface: #151514;
+  --color-surface-muted: #1d1d1b;
+
+  --color-text: #ecece8;
+  --color-text-muted: #a5a5a0;
+  --color-text-subtle: #76766f;
+
+  --color-border: #272725;
+  --color-border-strong: #ecece8;
+  --color-focus: #ecece8;
+  --color-primary-hover: var(--gray-300);
+  --color-error: #f4877b;
+  --color-success: #43c27a;
+
+  --portrait-bg: #161615;
+  --portrait-glow: #222220;
+  --cover-light-bg: #1b1b1a;
+  --cover-light-fg: #ecece8;
+  --cover-light-grid: rgb(255 255 255 / 0.04);
+  --cover-dark-bg: #e6e6e2;
+  --cover-dark-fg: #0d0d0c;
+  --cover-dark-grid: rgb(0 0 0 / 0.05);
+  --skeleton-a: #171716;
+  --skeleton-b: #222220;
+  --shadow-card: 0 18px 34px -24px rgb(0 0 0 / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-slower: 1ms;
+  }
+}

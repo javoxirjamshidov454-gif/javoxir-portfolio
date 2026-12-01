@@ -1,0 +1,350 @@
+@media (max-width: 1100px) {
+    .header__intro{
+        height: 580px;
+    }
+    /* .header__intro-title{
+        color: red;
+    } */
+    .collections__card {
+        width: 325px;
+        height: 190px;
+    }
+    .films__item {
+        width: 240px;
+        height: 345px;
+    }    
+}
+
+@media (max-width: 1050px) {
+    .series__cards {
+        margin: 30px 0;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 1020px) {
+    .collections__card::before,
+    .collections__card::after{
+        width: 18px;
+        height: 95%;
+    }
+    .collections__card {
+        width: 310px;
+        height: 165px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .films__items{
+        display: grid;
+        grid-template-columns: repeat(4, 240px);
+        gap: 20px;
+        overflow-x: scroll;
+    }
+    .films__items::-webkit-scrollbar,
+    .collections__cards::-webkit-scrollbar{
+        height: 3px;
+    }
+    .films__items::-webkit-scrollbar-thumb,
+    .collections__cards::-webkit-scrollbar-thumb{
+        border-radius: 2px;
+    }
+    .films__item-time {
+        margin: 12px 0 20px;
+    }
+}
+
+@media (max-width: 970px) {
+    .header__poster{
+        padding: 10px 0;
+        gap: 15px;
+    }
+    .header__poster-icon {
+        font-size: 42px;
+    }
+    .header{
+        top: -62px;
+    }
+    .header__nav{
+        height: 75px;
+    }
+    .header__nav-logo img{
+        height: 32px;
+    }
+    .header__nav-link:hover::after {
+        bottom: -22px;
+    }
+    .header__intro {
+        height: 500px;
+    }
+    .header__intro-title {
+        font-size: 52px;
+    }
+    .header__intro-btn {
+        padding: 14px 40px;
+        font-size: 15px;
+    }
+    .section__title{
+        font-size: 32px;
+    }
+    .films {
+        padding: 42px 0 60px;
+    }
+    .collections__cards{
+        overflow-x: scroll;
+        display: grid;
+        grid-template-columns: repeat(3, 310px);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 950px) {
+    .widow{
+        height: 400px;
+    }
+    .widow__img{
+        width: 400px;
+    }
+    .widow__txt {
+        max-width: 480px;
+        margin: 15px 0 25px;
+        font-size: 17px;
+    }
+    .widow__content{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 900px) {
+    .series__top{
+        height: 360px;
+    }
+    .series__top-title {
+        font-size: 32px;
+    }
+    .series__top-txt {
+        margin: 15px 0 20px;
+    }
+    .footer__txt {
+        font-size: 16px;
+    }
+    .collections__card-name {
+        font-size: 18px;
+    }
+    .collections__cards{
+        overflow-x: scroll;
+    }
+}
+
+@media (max-width: 800px) {
+    .header__nav-menu{
+        display: block;
+    }
+    .header__nav{
+        position: relative;
+    }
+    .header__nav-list {
+        visibility: hidden;
+        position: fixed;
+        top: 0;
+        right: 0;
+        /* transform: scale(0); */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 0;
+        height: 220px;
+        background-color: rgba(7, 15, 25, 0.917);
+        opacity: 0;
+        z-index: -1;
+        transition: .3s;
+    }
+    #checkbox:checked ~ .header__nav-list{
+        z-index: 5;
+        visibility: visible;
+        opacity: 1;
+        /* transform: scale(1); */
+        width: 240px;
+        border-radius: 0 0 0 15px;
+    }
+    .header__nav-link:hover::after {
+        bottom: -12px;
+    }
+    .header__nav-close{
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            color: var(--white);
+    }
+}
+@media (max-width:750px) {
+    .header__intro-title {
+        font-size: 44px;
+    }
+    .section__title {
+        font-size: 30px;
+    }
+    .films__item {
+        width: 225px;
+        height: 335px;
+    }
+    .films__item-icon {
+        font-size: 40px;
+
+    }
+    .widow__img {
+        width: 370px;
+    }
+    .widow__txt {
+        font-size: 15px;
+    }
+    .widow {
+        height: 365px;
+    }
+
+}
+@media (max-width:650px) {
+    .series__card-name {
+        font-size: 16px;
+    }
+    .series__card-icon {
+        font-size: 35px;
+    }
+    .series__top-title {
+        font-size: 28px;
+    }
+    .series__card {
+        gap: 13px;
+    }
+    .series__top {
+        height: 340px;
+    }
+}
+@media (max-width:600px) {
+    .footer__content {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+}
+@media (max-width:550px) {
+    .header__intro-title {
+        font-size: 37px;
+    }
+    .header__intro-txt {
+        font-size: 15px;
+    }
+    .section__title {
+        font-size: 22px;
+    }
+    .widow__img {
+        width: 285px;
+    }
+    .widow__txt {
+        font-size: 13px;
+    }
+    .widow__txt {
+        max-width: 380px;
+        font-size: 17px;
+    }
+}
+@media (max-width:500px) {
+    .films__item {
+        width: 215px;
+        height: 325px;
+    }
+    .films__items {
+        gap: 10px;    
+    }
+    .widow__txt {
+        max-width: 325px;
+        font-size: 14px;
+    }
+    .widow__txt {
+        line-height: 24px;
+    }
+    .widow {
+        background: linear-gradient(18deg,
+         rgb(222, 247, 255),
+         rgb(244, 252, 255) 35%,
+          rgba(255, 255, 255, 0) 100.721%);
+
+    }
+    .collections__card {
+        width: 285px;
+        height: 155px;
+    }
+    .collections__cards {
+        gap: 5px;
+    }
+    .series__top-txt {
+        line-height: 22px;   
+    } 
+   
+    .series__top-title {
+        font-size: 22px;
+    }
+    .series__top-txt {
+        margin: 10px 0 20px;
+    }
+    .series__top {
+        height: 440px;
+    }
+}
+@media (max-width:450px) {
+    .widow__img {
+        width: 235px;  
+    }
+    .series__card-name {
+        font-size: 12px;
+    }
+    .collections__card {
+        width: 255px;
+        height: 155px; 
+    }
+    .collections__cards {
+        gap: 0px;
+    }
+    .footer__txt {
+        font-size: 14px;
+    }
+}    
+@media (max-width:400px) {
+    .header__intro-title {
+        font-size: 28px;
+    }
+    .header__poster-txt {
+        font-size: 13px;
+    }
+    .header__poster-icon {
+        font-size: 37px;
+    }
+    .header__nav-logo img {
+        height: 25px;
+    }
+}
+@media (max-width:320px) {
+    .series__top {
+        height: 475px;
+    }
+    .series__top-txt {
+        line-height: 20px;
+    }
+    .series__cards {
+        margin: 30px 0;
+        /* display: flex; */
+        gap: 15px;
+        width: 400px;
+        /* height: 160px; */
+        overflow-x: scroll;
+        
+    }
+    .films__items::-webkit-scrollbar, .collections__cards::-webkit-scrollbar {
+        height: 3px;
+    }
+}

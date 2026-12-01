@@ -1,0 +1,101 @@
+/* ==========================================================================
+   TYPOGRAPHY
+   Display: Instrument Serif (editorial headlines, accents in italic)
+   Text:    Inter (UI and body copy)
+   Meta:    JetBrains Mono (indices, labels, technical details)
+   ========================================================================== */
+
+.t-display,
+.t-h1,
+.t-h2,
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+}
+
+.t-display {
+  font-size: var(--text-display);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tightest);
+}
+
+.t-h1 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tightest);
+}
+
+.t-h2 {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.t-h3 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.t-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Italic serif accent inside headings: <h1>Crafted <em>with care</em></h1> */
+.t-display em,
+.t-h1 em,
+.t-h2 em,
+.t-h3 em {
+  font-style: italic;
+}
+
+.t-lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-muted);
+  max-width: var(--measure);
+}
+
+.t-body {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  max-width: var(--measure);
+}
+
+.t-small {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.t-eyebrow,
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-wide);
+}
+
+.t-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-text-muted);
+}
+
+.t-muted {
+  color: var(--color-text-muted);
+}
+
+.t-subtle {
+  color: var(--color-text-subtle);
+}
+
+/* Vertical rhythm helper for rich text blocks */
+.flow > * + * {
+  margin-top: var(--flow-space, 1em);
+}

@@ -1,0 +1,22 @@
+# Render Blueprint for a Node.js / Express API (server code cannot run on GitHub Pages).
+# Copy to the backend repository root as render.yaml, then on render.com:
+#   New → Blueprint → select the repository.
+# Adjust rootDir / commands to the real project. Secrets are entered in the Render
+# dashboard (sync: false) — never commit them.
+services:
+  - type: web
+    name: my-api # TODO: project name
+    runtime: node
+    rootDir: server # TODO: folder with the backend package.json ('.' if repo root)
+    buildCommand: npm ci
+    startCommand: npm start # must run e.g. `node index.js`, listening on process.env.PORT
+    healthCheckPath: /health # TODO: or remove if there is no health route
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://<username>.github.io # TODO: the frontend's real origin
+      - key: DATABASE_URL # e.g. MongoDB Atlas / PostgreSQL connection string
+        sync: false
+      - key: AI_API_KEY # only if the project calls an AI API
+        sync: false

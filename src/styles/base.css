@@ -1,0 +1,86 @@
+/* ==========================================================================
+   BASE ELEMENT STYLES
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  background-color: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+::selection {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Inverse surface — used for footer and dark sections */
+.is-inverse {
+  --color-primary-hover: var(--gray-300);
+  --color-bg: var(--black);
+  --color-surface: var(--gray-900);
+  --color-text: var(--gray-50);
+  --color-text-muted: var(--gray-400);
+  --color-text-subtle: var(--gray-500);
+  --color-border: var(--gray-800);
+  --color-border-strong: var(--gray-50);
+  --color-focus: var(--gray-50);
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* In dark mode the inverse block becomes a deeper panel, separated by a hairline */
+[data-theme='dark'] .is-inverse {
+  --color-bg: #080808;
+  --color-surface: #121211;
+  --color-border: #222220;
+  border-top: var(--border-width) solid #222220;
+}
+
+/* Smooth color cross-fade while switching themes (class added for ~400ms) */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 400ms var(--ease-standard),
+    border-color 400ms var(--ease-standard),
+    color 400ms var(--ease-standard),
+    fill 400ms var(--ease-standard) !important;
+}
